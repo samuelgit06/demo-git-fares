@@ -1,3 +1,7 @@
 Ligne 1
+<<<<<<< HEAD
 Ligne 2 modifiee sur main
+=======
+Ligne 2 modifiee sur feature
+>>>>>>> feature-c-propre
 Ligne 3
