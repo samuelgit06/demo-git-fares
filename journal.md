@@ -1,33 +1,59 @@
 # Journal TP 05 — Dépôt distant et remotes
 
-## Étape 1 et 2 — Création du dépôt et premier push
+## Étape 1 et 2 — Dépôt distant et push initial
 
-- Création du dépôt distant `https://github.com/samuelgit06/demo-git-fares.git` (sans README ni `.gitignore`).
-- Passage de `origin` en HTTPS (`git remote set-url origin https://github.com/samuelgit06/demo-git-fares.git`) suite au blocage du port SSH (22) sur le réseau local.
-- Premier push réussi avec `git push -u origin main` (`branch 'main' set up to track 'origin/main'`), puis clonage dans `~/test-git/demo-git-fares` pour isoler le TP 05.
+- Dépôt public `demo-git-fares` relié en HTTPS (`origin`) suite au blocage SSH port 22, poussé avec `git push -u origin main`.
 
 ## Étape 3 — Suivi de branche (`git branch -vv`)
 
-- **Prédiction :** `git branch -vv` doit afficher la branche locale `main`, l'empreinte et le titre du dernier commit (`50eeccd Prépare le dépôt pour le TP 05`), ainsi que `[origin/main]` entre crochets pour indiquer la branche distante suivie (*upstream*).
-- **Observation :** `* main 50eeccd [origin/main] Prépare le dépôt pour le TP 05` — la prédiction correspond à la sortie obtenue.
+- Prédiction : affichage de `[origin/main]`, désignant la branche distante suivie (*upstream*) par `main`.
+- Sorties de `git remote -v` et `git branch -vv` :
+  - `origin  https://github.com/samuelgit06/demo-git-fares.git (fetch)` / `(push)`
+  - `* main 50eeccd [origin/main] Prépare le dépôt pour le TP 05`
 
-## Étape 4 — Ajout et suppression d'un remote secondaire
+## Étape 4 — Second remote
 
-- Ajout temporaire du remote `ssh-origin` pointant vers `git@github.com:samuelgit06/demo-git-fares.git` (`git remote add ssh-origin ...`), vérifié avec `git remote -v` (4 lignes : `origin` en HTTPS et `ssh-origin` en SSH).
-- Suppression de `ssh-origin` avec `git remote remove ssh-origin`, laissant uniquement `origin` en HTTPS.
+- Ajout de `ssh-origin` en SSH (4 lignes affichées par `git remote -v`), puis suppression de `ssh-origin`.
 
-## Étape 5 — Création et publication de README.md
+## Étape 5 — Création de `README.md`
 
-- Ajout de `README.md` (2 lignes : `demo-git-fares` et `Samuel`), commit `b9d62d6` et `git push` vers `origin/main`.
+- Création de `README.md` (2 lignes : nom du projet et nom), commit `b9d62d6` et `git push`.
 
-$ git pull
-remote: Enumerating objects: 5, done.
-remote: Counting objects: 100% (5/5), done.
-remote: Compressing objects: 100% (2/2), done.
-remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (3/3), 1.03 KiB | 105.00 KiB/s, done.
-From <https://github.com/samuelgit06/demo-git-fares>
-   b9d62d6..258c6bc  main       -> origin/main
-Updating b9d62d6..258c6bc
-Fast-forward
- README.md | 1 +
+## Étape 7 — `git pull` après modification en ligne (étape 6)
+
+- Prédiction (11:50) : avance rapide (*fast-forward*), sans commit de fusion ni conflit.
+- Sortie de `git pull` :
+
+  ```text
+  remote: Enumerating objects: 5, done.
+  remote: Counting objects: 100% (5/5), done.
+  remote: Compressing objects: 100% (2/2), done.
+  remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+  Unpacking objects: 100% (3/3), 1.03 KiB | 105.00 KiB/s, done.
+  From [https://github.com/samuelgit06/demo-git-fares](https://github.com/samuelgit06/demo-git-fares)
+     b9d62d6..258c6bc  main       -> origin/main
+  Updating b9d62d6..258c6bc
+  Fast-forward
+   README.md | 1 +
+
+Étape 8  git fetch après seconde modification en ligne
+   $ git log --oneline --all --graph
+- d455782 (origin/main, origin/HEAD) Add French phrase to README
+- d770706 (HEAD -> main) Étape 7 : prédiction et sortie de git pull
+- 258c6bc Add a new line to README with a personal note
+- b9d62d6 Ajoute README.md
+- 005417a Ajoute les notes des étapes 1 à 4 dans journal.md
+- 50eeccd Prépare le dépôt pour le TP 05
+- ca045af dernier commit
+- b7e1b6e Resout le conflit de fusion sur fichier.txt
+|\
+| * a68a207 Modifie la ligne 2 sur feature
+- | 9b2591e Modifie la ligne 2 sur main
+- |   c3cfc97 Merge branch 'feature-b'
+|\ \
+| * | 7513418 un commit sur feature-b
+- | | 4ad000c un commit sur main, sur un autre fichier
+|/ /
+- / 87962d2 ajoute une ligne sur feature-a
+|/
+- ce0cab4 Commit initial sur main
