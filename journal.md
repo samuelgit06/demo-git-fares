@@ -90,3 +90,8 @@ Everything up-to-date
 
 - Message amendé : rejoué/réécrit pendant le rebase (ou remplacé si un conflit/amendement ultérieur intervient).
 - Étape de correction : il fallait faire la correction du message **après** le rebase sur origin/main (une fois l'historique aligné sur B1) pour qu'elle reste propre sur la branche finale.
+
+### Sorties finales étape 15
+Current branch main is up to date.
+To https://github.com/samuelgit06/demo-git-fares.git
+   ff434b5..0e22a6e  main -> main
