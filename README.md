@@ -4,3 +4,5 @@ life is good
 j'aime vivre
 
 Ligne ajoutee par A
+
+Ligne ajoutee par B
