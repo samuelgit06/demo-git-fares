@@ -57,3 +57,36 @@
 - / 87962d2 ajoute une ligne sur feature-a
 |/
 - ce0cab4 Commit initial sur main
+
+## Étape 11 (rejet push après amend)
+To https://github.com/samuelgit06/demo-git-fares.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to 'https://github.com/samuelgit06/demo-git-fares.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+## Étape 13 (prédiction force-with-lease - 2026-12-16 13:55)
+- Prédiction : git push --force-with-lease va refuser car origin/main local ne correspond plus à la pointe actuelle sur GitHub (B1 a été poussé).
+
+### Réponse Git verbatim (étape 13)
+To https://github.com/samuelgit06/demo-git-fares.git
+ ! [rejected]        main -> main (stale info)
+error: failed to push some refs to 'https://github.com/samuelgit06/demo-git-fares.git'
+
+### Réponse Git verbatim (étape 13)
+To [https://github.com/samuelgit06/demo-git-fares.git](https://github.com/samuelgit06/demo-git-fares.git)
+ ! [rejected]        main -> main (stale info)
+error: failed to push some refs to '[https://github.com/samuelgit06/demo-git-fares.git](https://github.com/samuelgit06/demo-git-fares.git)'
+
+## Étape 14 (sort de B1)
+- Si je relançais git push --force-with-lease maintenant, B1 serait écrasé/remplacé sur la branche distante main par l'historique réécrit de A.
+
+## Étape 15 (rebase origin/main et push)
+error: cannot rebase: You have unstaged changes.
+error: Please commit or stash them.
+Everything up-to-date
+
+- Message amendé : rejoué/réécrit pendant le rebase (ou remplacé si un conflit/amendement ultérieur intervient).
+- Étape de correction : il fallait faire la correction du message **après** le rebase sur origin/main (une fois l'historique aligné sur B1) pour qu'elle reste propre sur la branche finale.
