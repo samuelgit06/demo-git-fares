@@ -95,3 +95,7 @@ Everything up-to-date
 Current branch main is up to date.
 To https://github.com/samuelgit06/demo-git-fares.git
    ff434b5..0e22a6e  main -> main
+
+## Étape 18 (liens commit et Issue)
+- URL du commit : <coller_url_commit>
+- URL de l'Issue : <https://github.com/samuelgit06/demo-git-fares/issues/1>
