@@ -97,7 +97,7 @@ To https://github.com/samuelgit06/demo-git-fares.git
    ff434b5..0e22a6e  main -> main
 
 ## Étape 18 (liens commit et Issue)
-- URL du commit : <coller_url_commit>
-- URL de l'Issue : <https://github.com/samuelgit06/demo-git-fares/issues/1>
 
-[https://github.com/samuelgit06/demo-git-fares/commit/c3c53a0](https://github.com/samuelgit06/demo-git-fares/commit/5cec4fcedd4255a10d3d63dcf3d49b76f6493e39
+## Étape 18 (liens commit et Issue)
+- URL du commit : https://github.com/samuelgit06/demo-git-fares/commit/c3c53a0
+- URL de l'Issue : https://github.com/samuelgit06/demo-git-fares/issues/1
