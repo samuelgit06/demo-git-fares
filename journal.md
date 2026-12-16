@@ -16,4 +16,18 @@
 - Ajout temporaire du remote `ssh-origin` pointant vers `git@github.com:samuelgit06/demo-git-fares.git` (`git remote add ssh-origin ...`), vérifié avec `git remote -v` (4 lignes : `origin` en HTTPS et `ssh-origin` en SSH).
 - Suppression de `ssh-origin` avec `git remote remove ssh-origin`, laissant uniquement `origin` en HTTPS.
 
-## Étape 5 — Suite du TP 05
+## Étape 5 — Création et publication de README.md
+
+- Ajout de `README.md` (2 lignes : `demo-git-fares` et `Samuel`), commit `b9d62d6` et `git push` vers `origin/main`.
+
+$ git pull
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 1.03 KiB | 105.00 KiB/s, done.
+From <https://github.com/samuelgit06/demo-git-fares>
+   b9d62d6..258c6bc  main       -> origin/main
+Updating b9d62d6..258c6bc
+Fast-forward
+ README.md | 1 +
